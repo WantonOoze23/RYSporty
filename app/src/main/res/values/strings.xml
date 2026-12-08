@@ -1,0 +1,248 @@
+<resources>
+    <string name="app_name">RYSporty</string>
+
+    <!-- Common -->
+    <string name="action_back">Назад</string>
+    <string name="action_retry">Спробувати ще</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_save">Зберегти</string>
+    <string name="action_send">Надіслати</string>
+    <string name="action_delete">Видалити</string>
+    <string name="action_confirm">Підтвердити</string>
+    <string name="action_reset">Скинути</string>
+    <string name="action_apply">Застосувати</string>
+    <string name="action_ok">Готово</string>
+    <string name="action_more">Ще</string>
+    <string name="empty_value">—</string>
+
+    <!-- Landing -->
+    <string name="landing_tagline">Знаходь людей для спорту поруч</string>
+    <string name="landing_login">Увійти</string>
+    <string name="landing_register">Зареєструватися</string>
+
+    <!-- Auth -->
+    <string name="login_title">З поверненням</string>
+    <string name="login_subtitle">Увійдіть, щоб побачити події поруч</string>
+    <string name="register_title">Створіть акаунт</string>
+    <string name="register_subtitle">Кілька полів — і можна шукати компанію для тренувань</string>
+    <string name="field_email">Пошта</string>
+    <string name="field_password">Пароль</string>
+    <string name="field_password_confirm">Повторіть пароль</string>
+    <string name="field_first_name">Ім’я</string>
+    <string name="field_last_name">Прізвище</string>
+    <string name="field_nickname">Нікнейм</string>
+    <string name="field_phone">Телефон (необов’язково)</string>
+    <string name="field_age">Вік</string>
+    <string name="passwords_mismatch">Паролі не збігаються</string>
+    <string name="no_account">Немає акаунта? Зареєструватися</string>
+    <string name="have_account">Вже є акаунт? Увійти</string>
+
+    <!-- Tabs -->
+    <string name="tab_feed">Стрічка</string>
+    <string name="tab_map">Карта</string>
+    <string name="tab_create">Створити</string>
+    <string name="tab_bookmarks">Збережені</string>
+    <string name="tab_profile">Профіль</string>
+
+    <!-- Feed -->
+    <string name="feed_title">Події поруч</string>
+    <string name="feed_filters">Фільтри</string>
+    <string name="feed_empty_title">Поруч поки немає подій</string>
+    <string name="feed_empty_subtitle">Збільште радіус пошуку або створіть власну подію.</string>
+    <string name="feed_location_hint">Дозвольте доступ до локації, щоб бачити відстань до подій.</string>
+    <string name="feed_allow_location">Дозволити</string>
+    <string name="filter_radius">Радіус: %1$d км</string>
+    <string name="filter_sport_type">Вид спорту</string>
+    <string name="filter_difficulty">Рівень</string>
+    <string name="filter_environment">Де проходить</string>
+    <string name="filter_search">Пошук за назвою або описом</string>
+    <string name="filter_sort">Сортування</string>
+    <string name="sort_time">За часом</string>
+    <string name="sort_distance">За відстанню</string>
+    <string name="any">Будь-де</string>
+
+    <!-- Event card / details -->
+    <string name="event_join">Доєднатись</string>
+    <string name="event_leave">Вийти з події</string>
+    <string name="event_joined">Ви учасник</string>
+    <string name="event_no_spots">Немає місць</string>
+    <string name="event_participants">%1$d / %2$d</string>
+    <string name="event_participants_unlimited">%1$d учасн.</string>
+    <string name="event_distance">%1$s км</string>
+    <string name="event_bookmark">Зберегти</string>
+    <string name="event_unbookmark">Прибрати зі збережених</string>
+    <string name="event_details_title">Подія</string>
+    <string name="event_when">Коли</string>
+    <string name="event_duration">Тривалість</string>
+    <string name="event_where">Місце зустрічі</string>
+    <string name="event_age">Вік</string>
+    <string name="event_age_range">%1$s – %2$s років</string>
+    <string name="event_age_any">Без обмежень</string>
+    <string name="event_weather">Погода</string>
+    <string name="event_weather_unknown">Прогноз з’явиться за 16 днів до події</string>
+    <string name="event_organizer">Організатор</string>
+    <string name="event_participants_title">Учасники (%1$d)</string>
+    <string name="event_description">Опис</string>
+    <string name="event_route">Прокласти маршрут</string>
+    <string name="event_add_to_calendar">Додати в календар</string>
+    <string name="event_comments">Коментарі (%1$d)</string>
+    <string name="event_leave_review">Залишити відгук</string>
+    <string name="event_edit">Редагувати</string>
+    <string name="event_cancel">Скасувати подію</string>
+    <string name="event_cancel_confirm_title">Скасувати подію?</string>
+    <string name="event_cancel_confirm_text">Учасники побачать, що подію скасовано. Цю дію не можна відмінити.</string>
+    <string name="event_report">Поскаржитись</string>
+    <string name="event_report_title">Що не так з подією?</string>
+    <string name="event_report_details">Деталі (необов’язково)</string>
+    <string name="event_report_sent">Скаргу надіслано</string>
+    <string name="event_review_title">Оцініть організатора</string>
+    <string name="event_review_comment">Коментар (необов’язково)</string>
+    <string name="event_review_sent">Дякуємо за відгук</string>
+    <string name="event_under_review_hint">Подію приховано через скарги. Її бачите лише ви.</string>
+    <string name="duration_hours_minutes">%1$d год %2$d хв</string>
+    <string name="duration_hours">%1$d год</string>
+    <string name="duration_minutes">%1$d хв</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">Нова подія</string>
+    <string name="editor_edit_title">Редагування</string>
+    <string name="editor_photos">Фото</string>
+    <string name="editor_add_photo">Додати фото</string>
+    <string name="field_title">Назва</string>
+    <string name="field_description">Опис</string>
+    <string name="field_date">Дата</string>
+    <string name="field_time">Час</string>
+    <string name="field_duration">Тривалість, хв</string>
+    <string name="field_address">Адреса або підказка (біля фонтану…)</string>
+    <string name="field_min_age">Мін. вік</string>
+    <string name="field_max_age">Макс. вік</string>
+    <string name="field_max_participants">Макс. учасників</string>
+    <string name="editor_location">Точка зустрічі</string>
+    <string name="editor_pick_location">Обрати на карті</string>
+    <string name="editor_location_not_set">Точку ще не обрано</string>
+    <string name="editor_pick_location_hint">Перемістіть карту так, щоб мітка була на місці зустрічі</string>
+    <string name="editor_use_point">Обрати цю точку</string>
+    <string name="editor_photo_upload_failed">Подію створено, але фото не завантажились. Додайте їх у редагуванні.</string>
+
+    <!-- Comments -->
+    <string name="comments_title">Коментарі</string>
+    <string name="comments_empty">Поки ніхто не коментував. Будьте першим.</string>
+    <string name="comments_hint">Напишіть коментар</string>
+
+    <!-- Bookmarks -->
+    <string name="bookmarks_title">Збережені події</string>
+    <string name="bookmarks_empty_title">Тут будуть збережені події</string>
+    <string name="bookmarks_empty_subtitle">Натисніть на закладку в картці події, щоб не загубити її.</string>
+
+    <!-- Map -->
+    <string name="map_search_here">Шукати в цій області</string>
+    <string name="map_my_location">Моя локація</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Профіль</string>
+    <string name="profile_created">Створено</string>
+    <string name="profile_participated">Участь</string>
+    <string name="profile_friends">Друзі</string>
+    <string name="profile_rating">Рейтинг</string>
+    <string name="profile_age">%1$d років</string>
+    <string name="profile_edit">Редагувати</string>
+    <string name="profile_logout">Вийти</string>
+    <string name="profile_logout_confirm">Вийти з акаунта?</string>
+    <string name="profile_reviews">Відгуки (%1$d)</string>
+    <string name="profile_tab_created">Створені</string>
+    <string name="profile_tab_participated">Участь</string>
+    <string name="profile_no_events">Подій поки немає</string>
+    <string name="profile_add_friend">Додати в друзі</string>
+    <string name="profile_request_sent">Запит надіслано</string>
+    <string name="profile_accept_request">Прийняти запит</string>
+    <string name="profile_is_friend">У друзях</string>
+    <string name="profile_remove_friend_confirm">Видалити з друзів?</string>
+    <string name="edit_profile_title">Редагування профілю</string>
+    <string name="edit_profile_change_photo">Змінити фото</string>
+    <string name="edit_profile_remove_photo">Видалити фото</string>
+    <string name="reviews_title">Відгуки</string>
+    <string name="reviews_empty">Відгуків поки немає</string>
+    <string name="reviews_average">Середня оцінка %1$s з 5</string>
+
+    <!-- Friends -->
+    <string name="friends_title">Друзі</string>
+    <string name="friends_tab_friends">Друзі</string>
+    <string name="friends_tab_requests">Запити</string>
+    <string name="friends_tab_search">Пошук</string>
+    <string name="friends_empty">Друзів поки немає. Знайдіть їх у пошуку.</string>
+    <string name="friends_requests_empty">Нових запитів немає</string>
+    <string name="friends_incoming">Вхідні</string>
+    <string name="friends_outgoing">Надіслані</string>
+    <string name="friends_search_hint">Нікнейм або ім’я</string>
+    <string name="friends_search_empty">Нікого не знайдено</string>
+    <string name="friends_accept">Прийняти</string>
+    <string name="friends_decline">Відхилити</string>
+    <string name="friends_add">Додати</string>
+    <string name="friends_cancel_request">Скасувати</string>
+
+    <!-- Enums -->
+    <string name="sport_running">Пробіжка</string>
+    <string name="sport_cycling">Велопробіжка</string>
+    <string name="sport_swimming">Заплив</string>
+    <string name="sport_outdoor_fitness">Фітнес на вулиці</string>
+    <string name="sport_gym_workout">Тренування в залі</string>
+    <string name="sport_football">Футбол</string>
+    <string name="sport_basketball">Баскетбол</string>
+    <string name="sport_volleyball">Волейбол</string>
+    <string name="sport_yoga">Йога</string>
+    <string name="sport_other">Інше</string>
+    <string name="difficulty_beginner">Початковий</string>
+    <string name="difficulty_intermediate">Середній</string>
+    <string name="difficulty_advanced">Просунутий</string>
+    <string name="environment_outdoor">На вулиці</string>
+    <string name="environment_indoor">У приміщенні</string>
+    <string name="status_active">Активна</string>
+    <string name="status_full">Немає місць</string>
+    <string name="status_cancelled">Скасована</string>
+    <string name="status_completed">Завершена</string>
+    <string name="status_under_review">На перевірці</string>
+    <string name="report_spam">Спам</string>
+    <string name="report_unsafe_location">Небезпечне місце</string>
+    <string name="report_inappropriate">Неприйнятний вміст</string>
+    <string name="report_fake">Фейкова подія</string>
+    <string name="report_other">Інше</string>
+
+    <!-- Errors -->
+    <string name="error_network">Немає з’єднання з сервером. Перевірте інтернет.</string>
+    <string name="error_unauthorized">Сесія завершилась. Увійдіть знову.</string>
+    <string name="error_forbidden">Недостатньо прав для цієї дії</string>
+    <string name="error_not_found">Не знайдено</string>
+    <string name="error_conflict">Дію не можна виконати зараз</string>
+    <string name="error_bad_request">Сервер відхилив дані. Перевірте поля.</string>
+    <string name="error_validation">Перевірте виділені поля</string>
+    <string name="error_location">Не вдалося визначити локацію. Увімкніть геолокацію.</string>
+    <string name="error_server">Помилка сервера. Спробуйте пізніше.</string>
+    <string name="error_unknown">Щось пішло не так</string>
+    <string name="error_invalid_credentials">Невірна пошта або пароль</string>
+    <string name="error_email_taken">Користувач з такою поштою вже існує</string>
+    <string name="error_nickname_taken">Цей нікнейм уже зайнятий</string>
+    <string name="error_already_joined">Ви вже записані на цю подію</string>
+    <string name="error_no_spots">Вільних місць не залишилось</string>
+    <string name="error_event_started">Подія вже почалась</string>
+    <string name="error_age_restriction">Ви не підходите за віковим обмеженням</string>
+    <string name="error_already_reported">Ви вже скаржились на цю подію</string>
+    <string name="error_already_reviewed">Ви вже залишили відгук</string>
+    <string name="error_already_friends">Ви вже друзі</string>
+    <string name="error_request_already_sent">Запит уже надіслано</string>
+    <string name="error_calendar">Не знайдено застосунку календаря</string>
+
+    <!-- Validation -->
+    <string name="validation_required">Обов’язкове поле</string>
+    <string name="validation_too_short">Занадто коротко</string>
+    <string name="validation_too_long">Занадто довго</string>
+    <string name="validation_invalid_format">Невірний формат</string>
+    <string name="validation_out_of_range">Значення поза допустимими межами</string>
+    <string name="validation_in_future">Оберіть час у майбутньому</string>
+    <string name="validation_too_far">Не більше ніж на рік уперед</string>
+    <string name="validation_min_max">Мінімум більший за максимум</string>
+    <string name="validation_too_many">Не більше 10 фото</string>
+    <string name="validation_too_large">Файл більший за 5 МБ</string>
+    <string name="validation_unsupported">Підтримуються JPG, PNG і WEBP</string>
+    <string name="validation_password_short">Мінімум 8 символів</string>
+    <string name="validation_age_range">Від 12 до 120 років</string>
+</resources>

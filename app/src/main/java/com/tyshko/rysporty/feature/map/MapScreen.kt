@@ -101,7 +101,7 @@ fun MapScreen(
                         Marker(
                             state = markerState,
                             title = point.title,
-                            snippet = "${context.getString(point.sportType.labelRes)} · ${point.startTime.formatShortDateTime()}",
+                            snippet = "${stringResource(point.sportType.labelRes)} · ${point.startTime.formatShortDateTime()}",
                             icon = markerIcon(point.sportType.color),
                             onInfoWindowClick = { onEventClick(point.id) }
                         )

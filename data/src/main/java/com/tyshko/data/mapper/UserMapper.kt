@@ -7,6 +7,7 @@ import com.tyshko.data.remote.dto.UserProfileDto
 import com.tyshko.domain.model.user.ProfileUpdate
 import com.tyshko.domain.model.user.UserProfile
 import com.tyshko.domain.model.user.UserShort
+import java.time.LocalDate
 
 internal fun PublicUserDto.toDomain(urls: ImageUrlResolver) = UserShort(
     id = id,
@@ -22,6 +23,7 @@ internal fun UserProfileDto.toDomain(urls: ImageUrlResolver) = UserProfile(
     lastName = lastName,
     nickname = nickname,
     age = age,
+    birthDate = birthDate?.let(LocalDate::parse),
     avatarUrl = urls.resolve(avatarUrl),
     email = email,
     phone = phone,
@@ -40,5 +42,5 @@ internal fun ProfileUpdate.toRequest() = UpdateProfileRequest(
     lastName = lastName,
     nickname = nickname,
     phone = phone,
-    age = age
+    birthDate = birthDate.toString()
 )

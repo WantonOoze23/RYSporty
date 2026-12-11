@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 data class RegisterUiState(
     val firstName: String = "",
@@ -20,7 +21,7 @@ data class RegisterUiState(
     val nickname: String = "",
     val email: String = "",
     val phone: String = "",
-    val age: String = "",
+    val birthDate: LocalDate? = null,
     val password: String = "",
     val passwordConfirm: String = "",
     val passwordsMismatch: Boolean = false,
@@ -40,7 +41,7 @@ class RegisterViewModel(private val register: RegisterUseCase) : ViewModel() {
     fun onNicknameChange(v: String) = edit(FormField.NICKNAME) { copy(nickname = v) }
     fun onEmailChange(v: String) = edit(FormField.EMAIL) { copy(email = v) }
     fun onPhoneChange(v: String) = edit(FormField.PHONE) { copy(phone = v) }
-    fun onAgeChange(v: String) = edit(FormField.AGE) { copy(age = v.filter(Char::isDigit).take(3)) }
+    fun onBirthDateChange(v: LocalDate) = edit(FormField.BIRTH_DATE) { copy(birthDate = v) }
     fun onPasswordChange(v: String) = edit(FormField.PASSWORD) { copy(password = v, passwordsMismatch = false) }
     fun onPasswordConfirmChange(v: String) = edit(null) { copy(passwordConfirm = v, passwordsMismatch = false) }
 
@@ -51,6 +52,11 @@ class RegisterViewModel(private val register: RegisterUseCase) : ViewModel() {
             _state.update { it.copy(passwordsMismatch = true) }
             return
         }
+        val birthDate = s.birthDate
+        if (birthDate == null) {
+            _state.update { it.copy(fieldErrors = it.fieldErrors + (FormField.BIRTH_DATE to ValidationReason.REQUIRED)) }
+            return
+        }
         _state.update { it.copy(isLoading = true, error = null) }
 
         val data = RegistrationData(
@@ -59,7 +65,7 @@ class RegisterViewModel(private val register: RegisterUseCase) : ViewModel() {
             nickname = s.nickname,
             email = s.email,
             phone = s.phone,
-            age = s.age.toIntOrNull() ?: 0,
+            birthDate = birthDate,
             password = s.password
         )
         viewModelScope.launch {

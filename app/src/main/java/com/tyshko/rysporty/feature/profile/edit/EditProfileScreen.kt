@@ -33,8 +33,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tyshko.domain.validation.FormField
+import com.tyshko.domain.validation.ValidationReason
 import com.tyshko.rysporty.R
 import com.tyshko.rysporty.ui.components.AppTextField
+import com.tyshko.rysporty.ui.components.DatePickerField
 import com.tyshko.rysporty.ui.components.LoadingView
 import com.tyshko.rysporty.ui.components.PrimaryButton
 import com.tyshko.rysporty.ui.components.UserAvatar
@@ -114,10 +116,13 @@ fun EditProfileScreen(
                 state.phone, viewModel::onPhoneChange, stringResource(R.string.field_phone),
                 keyboardType = KeyboardType.Phone, error = error(FormField.PHONE)
             )
-            AppTextField(
-                state.age, viewModel::onAgeChange, stringResource(R.string.field_age),
-                keyboardType = KeyboardType.Number,
-                error = state.fieldErrors[FormField.AGE]?.let { R.string.validation_age_range }
+            DatePickerField(
+                value = state.birthDate,
+                onValueChange = viewModel::onBirthDateChange,
+                label = stringResource(R.string.field_birth_date),
+                error = state.fieldErrors[FormField.BIRTH_DATE]?.let {
+                    if (it == ValidationReason.REQUIRED) it.messageRes() else R.string.validation_age_range
+                }
             )
 
             PrimaryButton(

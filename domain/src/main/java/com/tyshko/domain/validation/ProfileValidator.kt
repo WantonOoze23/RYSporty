@@ -2,9 +2,11 @@ package com.tyshko.domain.validation
 
 import com.tyshko.domain.model.common.ImageFile
 import com.tyshko.domain.model.user.ProfileUpdate
+import java.time.Clock
+import java.time.LocalDate
 import com.tyshko.domain.validation.ValidationRules as R
 
-class ProfileValidator {
+class ProfileValidator(private val clock: Clock = Clock.systemDefaultZone()) {
 
     fun validate(update: ProfileUpdate): ValidationResult = buildValidation {
         val firstName = update.firstName.trim()
@@ -19,7 +21,8 @@ class ProfileValidator {
         check(nickname.length >= R.NICKNAME_MIN, FormField.NICKNAME, ValidationReason.TOO_SHORT)
         check(nickname.length <= R.NICKNAME_MAX, FormField.NICKNAME, ValidationReason.TOO_LONG)
         check(phone.isEmpty() || R.PHONE_REGEX.matches(phone), FormField.PHONE, ValidationReason.INVALID_FORMAT)
-        check(update.age in R.USER_AGE, FormField.AGE, ValidationReason.OUT_OF_RANGE)
+        val today = LocalDate.now(clock)
+        check(R.ageOn(update.birthDate, today) in R.USER_AGE, FormField.BIRTH_DATE, ValidationReason.OUT_OF_RANGE)
     }
 
     fun validateImage(image: ImageFile, field: FormField = FormField.IMAGE): ValidationResult = buildValidation {

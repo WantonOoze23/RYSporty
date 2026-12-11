@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 data class EditProfileUiState(
     val isLoading: Boolean = true,
@@ -28,7 +29,7 @@ data class EditProfileUiState(
     val lastName: String = "",
     val nickname: String = "",
     val phone: String = "",
-    val age: String = "",
+    val birthDate: LocalDate? = null,
     val fieldErrors: Map<FormField, ValidationReason> = emptyMap(),
     val isSaving: Boolean = false,
     val isAvatarUploading: Boolean = false,
@@ -64,14 +65,14 @@ class EditProfileViewModel(
         lastName = profile.lastName,
         nickname = profile.nickname,
         phone = profile.phone.orEmpty(),
-        age = profile.age.toString()
+        birthDate = profile.birthDate
     )
 
     fun onFirstNameChange(v: String) = edit(FormField.FIRST_NAME) { copy(firstName = v) }
     fun onLastNameChange(v: String) = edit(FormField.LAST_NAME) { copy(lastName = v) }
     fun onNicknameChange(v: String) = edit(FormField.NICKNAME) { copy(nickname = v) }
     fun onPhoneChange(v: String) = edit(FormField.PHONE) { copy(phone = v) }
-    fun onAgeChange(v: String) = edit(FormField.AGE) { copy(age = v.filter(Char::isDigit).take(3)) }
+    fun onBirthDateChange(v: LocalDate) = edit(FormField.BIRTH_DATE) { copy(birthDate = v) }
 
     fun onAvatarPicked(uri: Uri) {
         _state.update { it.copy(isAvatarUploading = true) }
@@ -100,6 +101,11 @@ class EditProfileViewModel(
     fun save() {
         val s = _state.value
         if (s.isSaving) return
+        val birthDate = s.birthDate
+        if (birthDate == null) {
+            _state.update { it.copy(fieldErrors = it.fieldErrors + (FormField.BIRTH_DATE to ValidationReason.REQUIRED)) }
+            return
+        }
         _state.update { it.copy(isSaving = true) }
         viewModelScope.launch {
             val update = ProfileUpdate(
@@ -107,7 +113,7 @@ class EditProfileViewModel(
                 lastName = s.lastName,
                 nickname = s.nickname,
                 phone = s.phone,
-                age = s.age.toIntOrNull() ?: 0
+                birthDate = birthDate
             )
             when (val result = updateProfile(update)) {
                 is AppResult.Success -> _state.update { it.copy(isSaving = false, isSaved = true) }

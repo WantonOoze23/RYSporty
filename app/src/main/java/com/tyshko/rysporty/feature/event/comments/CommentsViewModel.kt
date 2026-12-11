@@ -3,14 +3,12 @@ package com.tyshko.rysporty.feature.event.comments
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.tyshko.domain.common.AppResult
 import com.tyshko.domain.common.DomainError
 import com.tyshko.domain.model.comment.Comment
 import com.tyshko.domain.usecase.comment.AddCommentUseCase
 import com.tyshko.domain.usecase.comment.DeleteCommentUseCase
 import com.tyshko.domain.usecase.comment.GetCommentsUseCase
-import com.tyshko.rysporty.navigation.Comments
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,7 +34,7 @@ class CommentsViewModel(
     private val deleteComment: DeleteCommentUseCase
 ) : ViewModel() {
 
-    private val eventId = savedStateHandle.toRoute<Comments>().eventId
+    private val eventId: Long = checkNotNull(savedStateHandle["eventId"])
 
     private val _state = MutableStateFlow(CommentsUiState())
     val state: StateFlow<CommentsUiState> = _state.asStateFlow()

@@ -2,6 +2,7 @@ package com.tyshko.domain.model.user
 
 import com.tyshko.domain.model.enums.RelationStatus
 import java.time.Instant
+import java.time.LocalDate
 
 /** [email] is returned only for your own profile, [phone] for your own and friends' profiles. */
 data class UserProfile(
@@ -9,7 +10,10 @@ data class UserProfile(
     val firstName: String,
     val lastName: String,
     val nickname: String,
+    /** Computed by the server from the birth date. */
     val age: Int,
+    /** Returned only for your own profile. */
+    val birthDate: LocalDate?,
     val avatarUrl: String?,
     val email: String?,
     val phone: String?,

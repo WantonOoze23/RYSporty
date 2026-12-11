@@ -19,6 +19,7 @@ data class UserProfileDto(
     val lastName: String,
     val nickname: String,
     val age: Int,
+    val birthDate: String? = null,
     val avatarUrl: String? = null,
     val email: String? = null,
     val phone: String? = null,
@@ -38,5 +39,5 @@ data class UpdateProfileRequest(
     val lastName: String,
     val nickname: String,
     val phone: String? = null,
-    val age: Int
+    val birthDate: String
 )

@@ -14,7 +14,7 @@ internal fun RegistrationData.toRequest() = RegisterRequest(
     nickname = nickname,
     email = email,
     phone = phone,
-    age = age,
+    birthDate = birthDate.toString(),
     password = password
 )
 

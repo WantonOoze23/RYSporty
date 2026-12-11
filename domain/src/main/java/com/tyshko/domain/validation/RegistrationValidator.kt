@@ -2,9 +2,11 @@ package com.tyshko.domain.validation
 
 import com.tyshko.domain.model.auth.Credentials
 import com.tyshko.domain.model.auth.RegistrationData
+import java.time.Clock
+import java.time.LocalDate
 import com.tyshko.domain.validation.ValidationRules as R
 
-class RegistrationValidator {
+class RegistrationValidator(private val clock: Clock = Clock.systemDefaultZone()) {
 
     fun validate(data: RegistrationData): ValidationResult = buildValidation {
         val firstName = data.firstName.trim()
@@ -27,7 +29,8 @@ class RegistrationValidator {
 
         check(phone.isEmpty() || R.PHONE_REGEX.matches(phone), FormField.PHONE, ValidationReason.INVALID_FORMAT)
 
-        check(data.age in R.USER_AGE, FormField.AGE, ValidationReason.OUT_OF_RANGE)
+        val today = LocalDate.now(clock)
+        check(R.ageOn(data.birthDate, today) in R.USER_AGE, FormField.BIRTH_DATE, ValidationReason.OUT_OF_RANGE)
         check(data.password.length >= R.PASSWORD_MIN, FormField.PASSWORD, ValidationReason.TOO_SHORT)
     }
 

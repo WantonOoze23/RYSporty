@@ -4,7 +4,6 @@ import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.tyshko.data.device.ImageFileReader
 import com.tyshko.domain.common.AppResult
 import com.tyshko.domain.common.DomainError
@@ -81,7 +80,7 @@ class EventEditorViewModel(
     private val addressResolver: AddressResolver
 ) : ViewModel() {
 
-    private val eventId = savedStateHandle.toRoute<EventEditor>().eventId.takeIf { it != EventEditor.NEW_EVENT }
+    private val eventId: Long? = savedStateHandle.get<Long>("eventId")?.takeIf { it != EventEditor.NEW_EVENT }
 
     private val _state = MutableStateFlow(EventEditorUiState(isEditMode = eventId != null, isLoading = eventId != null))
     val state: StateFlow<EventEditorUiState> = _state.asStateFlow()

@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.tyshko.domain.common.AppResult
 import com.tyshko.domain.common.DomainError
 import com.tyshko.domain.model.event.EventDetails
@@ -19,7 +18,6 @@ import com.tyshko.domain.usecase.event.ReportEventUseCase
 import com.tyshko.domain.usecase.event.ToggleBookmarkUseCase
 import com.tyshko.domain.usecase.review.LeaveReviewUseCase
 import com.tyshko.rysporty.R
-import com.tyshko.rysporty.navigation.EventDetails as EventDetailsRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -47,7 +45,8 @@ class EventDetailsViewModel(
     private val addToCalendarUseCase: AddEventToCalendarUseCase
 ) : ViewModel() {
 
-    private val eventId = savedStateHandle.toRoute<EventDetailsRoute>().eventId
+    // Type-safe navigation stores route arguments under their property names
+    private val eventId: Long = checkNotNull(savedStateHandle["eventId"])
 
     private val _state = MutableStateFlow(EventDetailsUiState())
     val state: StateFlow<EventDetailsUiState> = _state.asStateFlow()

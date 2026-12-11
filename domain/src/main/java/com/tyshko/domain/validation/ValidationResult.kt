@@ -10,7 +10,7 @@ enum class FormField {
     NICKNAME,
     EMAIL,
     PHONE,
-    AGE,
+    BIRTH_DATE,
     PASSWORD,
     TITLE,
     DESCRIPTION,

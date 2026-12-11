@@ -28,12 +28,14 @@ import com.tyshko.domain.validation.ValidationReason
 import com.tyshko.rysporty.R
 import com.tyshko.rysporty.feature.auth.AuthTopBar
 import com.tyshko.rysporty.ui.components.AppTextField
+import com.tyshko.rysporty.ui.components.DatePickerField
 import com.tyshko.rysporty.ui.components.PrimaryButton
 import com.tyshko.rysporty.ui.theme.ErrorRed
 import com.tyshko.rysporty.ui.theme.TextSecondary
 import com.tyshko.rysporty.ui.util.messageRes
 import com.tyshko.rysporty.ui.util.text
 import org.koin.compose.viewmodel.koinViewModel
+import java.time.LocalDate
 
 @Composable
 fun RegisterScreen(
@@ -93,24 +95,22 @@ fun RegisterScreen(
                 keyboardType = KeyboardType.Email,
                 error = error(FormField.EMAIL)
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AppTextField(
-                    value = state.phone,
-                    onValueChange = viewModel::onPhoneChange,
-                    label = stringResource(R.string.field_phone),
-                    keyboardType = KeyboardType.Phone,
-                    error = error(FormField.PHONE),
-                    modifier = Modifier.weight(2f)
-                )
-                AppTextField(
-                    value = state.age,
-                    onValueChange = viewModel::onAgeChange,
-                    label = stringResource(R.string.field_age),
-                    keyboardType = KeyboardType.Number,
-                    error = state.fieldErrors[FormField.AGE]?.let { R.string.validation_age_range },
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            AppTextField(
+                value = state.phone,
+                onValueChange = viewModel::onPhoneChange,
+                label = stringResource(R.string.field_phone),
+                keyboardType = KeyboardType.Phone,
+                error = error(FormField.PHONE)
+            )
+            DatePickerField(
+                value = state.birthDate,
+                onValueChange = viewModel::onBirthDateChange,
+                label = stringResource(R.string.field_birth_date),
+                initialDisplayed = LocalDate.now().minusYears(20),
+                error = state.fieldErrors[FormField.BIRTH_DATE]?.let {
+                    if (it == ValidationReason.REQUIRED) it.messageRes() else R.string.validation_age_range
+                }
+            )
             AppTextField(
                 value = state.password,
                 onValueChange = viewModel::onPasswordChange,

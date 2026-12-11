@@ -32,7 +32,7 @@
     <string name="field_last_name">Прізвище</string>
     <string name="field_nickname">Нікнейм</string>
     <string name="field_phone">Телефон (необов’язково)</string>
-    <string name="field_age">Вік</string>
+    <string name="field_birth_date">Дата народження</string>
     <string name="passwords_mismatch">Паролі не збігаються</string>
     <string name="no_account">Немає акаунта? Зареєструватися</string>
     <string name="have_account">Вже є акаунт? Увійти</string>
@@ -244,5 +244,5 @@
     <string name="validation_too_large">Файл більший за 5 МБ</string>
     <string name="validation_unsupported">Підтримуються JPG, PNG і WEBP</string>
     <string name="validation_password_short">Мінімум 8 символів</string>
-    <string name="validation_age_range">Від 12 до 120 років</string>
+    <string name="validation_age_range">Вам має бути від 12 до 120 років</string>
 </resources>

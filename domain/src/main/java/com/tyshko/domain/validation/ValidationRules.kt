@@ -1,5 +1,8 @@
 package com.tyshko.domain.validation
 
+import java.time.LocalDate
+import java.time.Period
+
 /** Limits kept in sync with the server-side validation (RYSpotry-server). */
 object ValidationRules {
     const val NAME_MAX = 100
@@ -9,6 +12,8 @@ object ValidationRules {
     const val PHONE_MAX = 30
     const val PASSWORD_MIN = 8
     val USER_AGE = 12..120
+
+    fun ageOn(birthDate: LocalDate, today: LocalDate): Int = Period.between(birthDate, today).years
 
     const val TITLE_MIN = 3
     const val TITLE_MAX = 200

@@ -9,7 +9,8 @@ data class RegisterRequest(
     val nickname: String,
     val email: String,
     val phone: String? = null,
-    val age: Int,
+    /** ISO date, e.g. 2003-05-17. */
+    val birthDate: String,
     val password: String
 )
 
@@ -40,5 +41,6 @@ data class UserSummaryDto(
     val email: String,
     val phone: String? = null,
     val age: Int,
-    val avatarUrl: String? = null
+    val avatarUrl: String? = null,
+    val birthDate: String? = null
 )
